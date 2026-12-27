@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.5 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background: #f5f6f2;
+  color: #172b32;
+}
+h1,
+h2,
+p {
+  margin: 0 0 16px;
+}
+h1 {
+  font-size: clamp(34px, 4vw, 60px);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+h2,
+strong,
+button,
+header,
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+strong {
+  font-size: 26px;
+  letter-spacing: -1.3px;
+}
+strong svg,
+small,
+.link {
+  color: #af3b16;
+}
+small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+p {
+  color: #536367;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 1px solid #ccd3d0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: white;
+  color: inherit;
+  min-width: 0;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  justify-content: center;
+  background: #183139;
+  color: white;
+  border: 0;
+}
+button:hover {
+  filter: brightness(1.18);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.link,
+nav button {
+  background: transparent;
+  padding: 8px;
+}
+button.link {
+  display: inline-flex;
+  padding-left: 0;
+}
+nav button {
+  color: #41575d;
+  font-size: 14px;
+}
+nav .active,
+.spaces [aria-pressed="true"] {
+  background: #ff6939;
+  color: #142930;
+}
+form,
+label,
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+label {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+input,
+select {
+  font-size: 16px;
+  font-weight: 400;
+}
+form + form,
+.row + .row {
+  padding-top: 16px;
+  border-top: 1px solid #e4e8e7;
+}
+header,
+.row {
+  justify-content: space-between;
+}
+header {
+  background: white;
+  padding: 16px 5%;
+  flex-wrap: wrap;
+}
+nav {
+  flex-wrap: wrap;
+}
+.dashboard {
+  width: min(1080px, 92%);
+  margin: 50px auto;
+}
+.columns,
+.pair,
+.tickets,
+.welcome {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border: 1px solid #e2e6e3;
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: 20px;
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+.row {
+  flex-wrap: wrap;
+}
+.card p,
+.row h2 {
+  margin: 0;
+}
+.spaces {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.spaces button {
+  background: #edf2ef;
+  color: #162e36;
+  border: 2px dashed #acbab5;
+  min-height: 80px;
+}
+.welcome {
+  min-height: 100svh;
+  background: white;
+  gap: 0;
+}
+.welcome section {
+  padding: 6% 10%;
+  display: flex;
+  flex-direction: column;
+}
+.sign {
+  margin: auto;
+  width: min(390px, 100%);
+  padding: 50px 0;
+}
+.sign form {
+  margin: 30px 0 12px;
+}
+.sign form button {
+  background: #fa6332;
+  color: #142930;
+  margin-top: 10px;
+}
+aside {
+  background: #183139;
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+.caption {
+  position: absolute;
+  bottom: 7%;
+  left: 9%;
+}
+.caption small {
+  color: #ff936a;
+}
+.road {
+  position: absolute;
+  transform: rotate(-24deg);
+  top: 10%;
+  left: -15%;
+  width: 130%;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff08 0 2px,
+    transparent 2px 6px
+  );
+}
+.lines {
+  display: flex;
+  border-block: 5px solid #9fafad;
+  justify-content: center;
+}
+.lines i {
+  width: 24%;
+  text-align: center;
+  padding: 10% 0;
+  border-inline: 3px solid #9fafad;
+  font: bold 5vw monospace;
+  color: #9fafad;
+}
+.lines .chosen {
+  background: #ff6939;
+  color: #173139;
+  outline: 5px solid #ff6939;
+}
+.arrow {
+  font-size: 90px;
+  text-align: center;
+  color: #9fafad;
+}
+button[role="alert"] {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: #9b3118;
+  max-width: 90vw;
+}
+[inert] {
+  opacity: 0.72;
+}
+code {
+  background: #f1f4f3;
+  padding: 12px;
+  user-select: all;
+}
+@media (max-width: 820px) {
+  aside {
+    display: none;
+  }
+  .columns,
+  .welcome,
+  .tickets {
+    grid-template-columns: 100%;
+  }
+  .welcome section {
+    padding: 30px;
+  }
+  .pair {
+    gap: 10px;
+  }
+  nav {
+    order: 3;
+    gap: 4px;
+  }
+  .dashboard {
+    margin: 24px auto;
+  }
+  .row select {
+    max-width: 100%;
+  }
+}
